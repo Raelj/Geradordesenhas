@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedped App - Gerador de Senha</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Pedped App - Gerador de Senha</h1>
+        <form>
+            <div class="form-group">
+                <label for="senha-tamanho">Tamanho da senha:</label>
+                <input type="number" class="form-control" id="senha-tamanho" value="12">
+            </div>
+            <div class="form-group">
+                <label for="senha-caracteres">Incluir caracteres especiais:</label>
+                <input type="checkbox" class="form-control" id="senha-caracteres">
+            </div>
+            <div class="form-group">
+                <label for="senha-numeros">Incluir números:</label>
+                <input type="checkbox" class="form-control" id="senha-numeros">
+            </div>
+            <div class="form-group">
+                <label for="senha-maiusculas">Incluir letras maiúsculas:</label>
+                <input type="checkbox" class="form-control" id="senha-maiusculas">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="gerarSenha()">Gerar Senha</button>
+            <div class="form-group">
+                <label for="senha-gerada">Senha gerada:</label>
+                <input type="text" class="form-control" id="senha-gerada" readonly>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function gerarSenha() {
+            var tamanho = document.getElementById("senha-tamanho").value;
+            var incluirCaracteres = document.getElementById("senha-caracteres").checked;
+            var incluirNumeros = document.getElementById("senha-numeros").checked;
+            var incluirMaiusculas = document.getElementById("senha-maiusculas").checked;
+            var caracteres = "abcdefghijklmnopqrstuvwxyz";
+            if (incluirCaracteres) {
+                caracteres += "!@#$%^&*()_+";
+            }
+            if (incluirNumeros) {
+                caracteres += "0123456789";
+            }
+            if (incluirMaiusculas) {
+                caracteres += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            }
+            var senha = "";
+            for (var i = 0; i < tamanho; i++) {
+                senha += caracteres.charAt(Math.floor(Math.random() * caracteres.length));
+            }
+            document.getElementById("senha-gerada").value = senha;
+        }
+    </script>
+</body>
+</html>
